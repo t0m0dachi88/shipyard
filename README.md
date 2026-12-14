@@ -1,6 +1,6 @@
-# Self-Hosted Frontend Deployment Platform (Vercel Clone)
+# Shipyard — Self-Hosted Frontend Deployment Platform
 
-A **100% self-hosted, cloud-agnostic frontend deployment engine** inspired by Vercel and Netlify. Paste any GitHub repository URL to build static web apps inside isolated **Docker containers**, stream real-time build logs over **Redis Pub/Sub + Socket.IO**, store build artifacts in self-hosted **S3-compatible object storage (MinIO)**, and serve live deployments instantly via **dynamic subdomain routing**.
+**Shipyard** is a **100% self-hosted, cloud-agnostic frontend deployment engine** inspired by Vercel and Netlify. Paste any GitHub repository URL to build static web apps inside isolated **Docker containers**, stream real-time build logs over **Redis Pub/Sub + Socket.IO**, store build artifacts in self-hosted **S3-compatible object storage (MinIO)**, and serve live deployments instantly via **dynamic subdomain routing**.
 
 > **Zero Cloud Lock-In:** Originally designed for AWS ECS + S3, this platform has been re-architected to run completely on self-hosted infrastructure using local Docker workers and MinIO—requiring zero AWS/cloud accounts while remaining 100% compatible with AWS S3, Backblaze B2, Cloudflare R2, or DigitalOcean Spaces.
 
@@ -10,7 +10,7 @@ A **100% self-hosted, cloud-agnostic frontend deployment engine** inspired by Ve
 
 ```mermaid
 flowchart LR
-    UI["Next.js Dashboard\n(:3000)"] -- "POST /project\n{ gitURL, slug }" --> API["API Server\n(:9000)"]
+    UI["Shipyard Dashboard\n(Next.js :3000)"] -- "POST /project\n{ gitURL, slug }" --> API["API Server\n(:9000)"]
     UI <== "Live Build Logs\n(Socket.IO :9002)" ==> API
     API -- "docker run --rm" --> Builder["Isolated Builder Container\n(Ubuntu + Node 20 + Git)"]
     Builder -- "git clone" --> GH[("GitHub Repo")]
@@ -69,7 +69,7 @@ flowchart LR
 ├── s3-reverse-proxy/         # Subdomain router (:8000) -> private S3 bucket
 │   ├── index.js              # Streams <slug>.localhost:8000 from MinIO
 │   └── .env.example
-└── frontend-nextjs/          # Next.js 14 web dashboard (:3000)
+└── frontend-nextjs/          # Shipyard Next.js 14 web dashboard (:3000)
 ```
 
 ---
@@ -136,7 +136,7 @@ npm run dev
 
 | Service | Port / URL | Description |
 | :--- | :--- | :--- |
-| **Frontend UI** | `http://localhost:3000` | Web dashboard to trigger deployments & view live logs |
+| **Shipyard UI** | `http://localhost:3000` | Web dashboard to trigger deployments, pick custom subdomains & view live logs |
 | **Reverse Proxy** | `http://<slug>.localhost:8000` | Serves deployed static applications by subdomain |
 | **API Server** | `http://localhost:9000` | `POST /project` endpoint to trigger Docker builds |
 | **Socket.IO Server** | `http://localhost:9002` | Real-time WebSocket build log stream |
