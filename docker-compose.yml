@@ -1,7 +1,7 @@
 services:
   redis:
     image: redis:7-alpine
-    container_name: vercel-redis
+    container_name: shipyard-redis
     ports:
       - "6379:6379"
     restart: unless-stopped
@@ -9,7 +9,7 @@ services:
   minio:
     # Official MinIO images moved off Docker Hub; Chainguard provides secure public builds
     image: cgr.dev/chainguard/minio:latest
-    container_name: vercel-minio
+    container_name: shipyard-minio
     user: "0:0"
     # Note: api-server uses port 9000, so MinIO S3 API is mapped to 9005 on host
     # and MinIO Web Console is on 9001
